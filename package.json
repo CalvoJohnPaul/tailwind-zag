@@ -23,7 +23,7 @@
 	"publishConfig": {
 		"access": "public"
 	},
-	"packageManager": "pnpm@10.25.0",
+	"packageManager": "pnpm@12.26.0",
 	"author": {
 		"name": "John Paul Calvo",
 		"email": "looselytiedshoelace@gmail.com"
@@ -48,39 +48,19 @@
 		"test": "vitest",
 		"lint": "biome lint .",
 		"format": "biome format --write .",
-		"build": "tsdown",
-		"release": "release-it"
+		"build": "tsdown"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.3.8",
-		"@tsconfig/node22": "^22.0.5",
-		"@types/node": "^24.10.2",
-		"postcss": "^8.5.6",
-		"release-it": "^19.0.6",
-		"tailwindcss": "^3.4.17",
-		"tsdown": "^0.17.2",
-		"typescript": "^5.9.3",
-		"vitest": "^4.0.15"
+		"@biomejs/biome": "^2.6.10",
+		"@tsconfig/node26": "^26.0.2",
+		"@types/node": "^26.6.11",
+		"postcss": "^8.5.34",
+		"tailwindcss": "^3.4.19",
+		"tsdown": "^0.23.8",
+		"typescript": "^7.0.2",
+		"vitest": "^5.1.2"
 	},
 	"peerDependencies": {
 		"tailwindcss": "^3.3.3 || ^4.0.0"
-	},
-	"release-it": {
-		"git": {
-			"commitMessage": "chore: release ${npm.name} v${version}",
-			"tagName": "${npm.name}@${version}"
-		},
-		"github": {
-			"release": false
-		},
-		"hooks": {
-			"before:init": [
-				"pnpm lint",
-				"pnpm test"
-			],
-			"after:bump": [
-				"pnpm build"
-			]
-		}
 	}
 }
